@@ -2,10 +2,17 @@
 // All binary assets are gzip files decoded with the browser's native DecompressionStream.
 export const stats = { bytes: 0, files: 0, t0: performance.now(), decodeMs: 0 };
 
+// Downloads already started by the page's loader (qw.js); each is used once, a failed one is fetched again.
+async function get(url) {
+  const early = window.__qwEarly?.[url];
+  if (early) { delete window.__qwEarly[url]; try { return await early; } catch { /* fetch below */ } }
+  return fetch(url);
+}
+
 export async function fetchBinary(url, tries = 3) {
   let res;
   for (let i = 0; ; i++) {
-    try { res = await fetch(url); break; } catch (e) { if (i + 1 >= tries) throw e; await new Promise(r => setTimeout(r, 200 * (i + 1))); }
+    try { res = await get(url); break; } catch (e) { if (i + 1 >= tries) throw e; await new Promise(r => setTimeout(r, 200 * (i + 1))); }
   }
   if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
   const packed = await res.arrayBuffer();
@@ -19,10 +26,10 @@ export async function fetchBinary(url, tries = 3) {
 }
 
 export async function loadDataset(base) {
-  const res = await fetch(`${base}/manifest.json`);
+  const res = await get(`${base}/manifest.json`);
   const text = await res.text(); stats.bytes += text.length; stats.files++;
   const m = JSON.parse(text);
-  if (m.format !== 'qwater-render-v1') throw new Error(`unknown format ${m.format}`);
+  if (!['qwater-render-v1', 'qwater-render-v1-dxdy'].includes(m.format)) throw new Error(`unknown format ${m.format}`);
   const lm = m.loop?.mode || 'pingpong';
   setLoop(lm.startsWith('periodic') ? { periodic: true, period: m.loop.period_frames } : { periodic: false, period: 0 });
   return new Dataset(base, m);
@@ -68,6 +75,15 @@ export function bracket4(n, f, cubic = true) {
   return { idx, w, key: idx.join() };
 }
 
+// Undo the lossless difference filter of the packed volumes (mod 256 via Uint8 wrap): first y, then x.
+function undiff(b, nx, ny) {
+  const nxy = nx * ny;
+  for (let o = 0; o < b.length; o += nxy) {
+    for (let i = o + nx; i < o + nxy; i++) b[i] += b[i - nx];
+    for (let r = o; r < o + nxy; r += nx) for (let i = r + 1; i < r + nx; i++) b[i] += b[i - 1];
+  }
+}
+
 class Dataset {
   constructor(base, m) {
     this.base = base; this.m = m;
@@ -87,6 +103,7 @@ class Dataset {
     const get = async c => {
       const b = await fetchBinary(`${this.base}/${c.file}`);
       if (b.length !== voxels * c.count) throw new Error(`${name}/${c.file}: size mismatch`);
+      if (meta.filter === 'dxdy') undiff(b, nx, ny);
       data.set(b, c.first * voxels); v.loaded = c.first + c.count; onProgress && onProgress(v);
     };
     await get(chunks[0]);

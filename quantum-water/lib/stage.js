@@ -133,6 +133,9 @@ export function createStage({ bloom = { strength: 0.45, radius: 0.35, threshold:
   // Robust to start-up hitches (shader compiles, data streaming, cluster init): nothing is judged
   // in the first 2 s, the MEDIAN frame of a 1 s window is used, and two slow windows in a row are
   // needed. A probe that fails doubles the wait before the next one (8 s, 16 s, ... 2 min).
+  // A display capped at 30 fps (iPhone Low Power Mode) also looks slow, but fewer pixels do not help:
+  // if two steps down leave the frame time unchanged, go back to full resolution and accept that rate.
+  let slowLimit = 21, before = 0;
   const maxDpr = renderer.getPixelRatio(), steps = [];
   let gT = 0, gF = [], warm = 0, bad = 0, sinceDown = 0, probeAt = 8;
   function setDpr(d) { renderer.setPixelRatio(d); resize(); metrics.dpr = d; warm = 1; }
@@ -143,7 +146,10 @@ export function createStage({ bloom = { strength: 0.45, radius: 0.35, threshold:
     if (gT < 1.0) return;
     gF.sort((a, b) => a - b);
     const med = gF[gF.length >> 1], dist = camera.position.distanceTo(controls.target), dpr = renderer.getPixelRatio();
-    if (med > 21 && dpr > 1) {
+    if (steps.length === 2 && before && med > 0.9 * before) {
+      slowLimit = before * 1.3; before = 0; steps.length = 0; bad = 0; setDpr(maxDpr);
+    } else if (med > slowLimit && dpr > 1) {
+      if (!steps.length) before = med;
       if (++bad >= 2) { steps.push(dist); setDpr(Math.max(1, dpr - 0.25)); bad = 0; sinceDown = 0; metrics.dprDown = (metrics.dprDown || 0) + 1; }
     } else {
       bad = 0; sinceDown += gT;

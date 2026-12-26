@@ -30,6 +30,22 @@ const visible = el => new Promise(r => {
   io.observe(el);
 });
 
+// The modules import each other and the data is requested only after they run: ask for all of it at once.
+function preload() {
+  const add = path => { const l = document.createElement('link'); l.rel = 'modulepreload'; l.crossOrigin = 'anonymous'; l.href = new URL(path, import.meta.url).href; document.head.append(l); };
+  const addon = 'vendor/addons/', post = addon + 'postprocessing/', shader = addon + 'shaders/';
+  for (const f of ['vendor/three.module.min.js', 'qw-scene.js',
+    ...['app', 'water_scene', 'stage', 'data', 'timeline', 'star_surface', 'icosphere', 'glsl', 'proton_volume', 'proton_field',
+      'cluster_scene', 'cluster_data', 'cluster_view', 'cluster_transition', 'theme'].map(n => `lib/${n}.js`),
+    addon + 'controls/OrbitControls.js', addon + 'environments/RoomEnvironment.js',
+    ...['EffectComposer', 'RenderPass', 'UnrealBloomPass', 'OutputPass', 'ShaderPass', 'MaskPass', 'Pass'].map(n => `${post}${n}.js`),
+    ...['CopyShader', 'OutputShader', 'LuminosityHighPassShader'].map(n => `${shader}${n}.js`)]) add(f);
+  for (const f of ['manifest.json', 'surf_electron_0.15.u8.gz', 'vol_H1_0000.d.u8.gz', 'vol_H2_0000.d.u8.gz']) {
+    const url = new URL('data/v2_pv5z_packed/' + f, import.meta.url).pathname, got = fetch(url);
+    got.catch(() => {}); (window.__qwEarly ||= {})[url] = got;   // lib/data.js picks these up
+  }
+}
+
 if (root && canvas && capable()) {
   const profile = {
     mobile: matchMedia('(pointer: coarse)').matches || Math.min(screen.width, screen.height) < 700,
@@ -37,7 +53,7 @@ if (root && canvas && capable()) {
   };
   window.__qwTimeline = { start: performance.now() };
   Promise.all([idle(), visible(root)])
-    .then(() => { window.__qwTimeline.importStart = performance.now(); return import('./qw-scene.js'); })
+    .then(() => { window.__qwTimeline.importStart = performance.now(); preload(); return import('./qw-scene.js'); })
     .then(m => m.start({ root, canvas, theme: themeNow(), ...profile }))
     .then(scene => {
       window.__qwTimeline.live = performance.now(); window.__qw = scene;
