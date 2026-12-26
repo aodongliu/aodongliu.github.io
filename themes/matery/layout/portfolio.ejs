@@ -8,10 +8,11 @@
 <% if (qwPlacement === 'after_intro') { %><%- partial('_partial/quantum-water') %><% } %>
 <section class="portfolio-group site-wrap" aria-labelledby="research-title">
   <a class="section-banner research-banner" href="/research/">
-    <div class="section-banner-copy"><h2 id="research-title">Research</h2><p>Quantum chemistry and scientific computing.</p><ul class="banner-kw kw-pills"><% (site.data.portfolio.research.banner_keywords || []).forEach(word => { %><li class="kw kw-<%= (site.data.keywords.keywords || {})[word] %>"><%= word %></li><% }); %></ul><span>All <%= page.papers.length %> papers</span></div>
+    <div class="section-banner-copy"><h2 id="research-title">Research</h2><p>Quantum chemistry and scientific computing.</p><ul class="banner-kw kw-pills"><% (site.data.portfolio.research.banner_keywords || []).forEach(word => { %><li class="kw kw-<%= (site.data.keywords.keywords || {})[word] %>"><%= word %></li><% }); %></ul><span>All publications</span></div>
     <img srcset="<%= opt_img(site.data.portfolio.research.banner_image, 960) %> 960w, <%= opt_img(site.data.portfolio.research.banner_image, 1600) %> 1600w" sizes="(max-width: 720px) 320px, 1180px" src="<%= opt_img(site.data.portfolio.research.banner_image, 1600) %>" alt="<%= site.data.portfolio.research.banner_alt %>" loading="lazy">
   </a>
   <% const pinned = page.selectedPapers || []; /* featured + featured_order in research.json */ if (pinned.length) { %>
+  <h3 class="projects-heading selected-heading">Selected work</h3>
   <div class="research-grid home-papers"><% pinned.forEach(paper => { %><%- partial('_partial/research-card', { paper }) %><% }); %></div>
   <% } %>
 </section>

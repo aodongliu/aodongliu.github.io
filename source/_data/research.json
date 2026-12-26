@@ -30,8 +30,7 @@
       "image_source": "https://doi.org/10.1063/5.0356458",
       "image_type": "Author-supplied TOC image",
       "loop": "/portfolio/loops/chronus-quantum",
-      "loop_alt": "A central sphere labeled ChronusQ circled by four small scenes: relativity, magnetic fields, real-time dynamics and multiple quantum particles",
-      "loop_note": "Illustration. The last scene is hydrogen cyanide with a bound positron."
+      "loop_alt": "A central sphere labeled ChronusQ circled by four small scenes: relativity, magnetic fields, real-time dynamics and multiple quantum particles"
     },
     {
       "id": "two-spinor-ehrenfest",
@@ -177,8 +176,7 @@
       "image_source": "https://doi.org/10.1021/acs.jctc.5c00273",
       "image_type": "Author-supplied TOC image",
       "loop": "/portfolio/loops/magnetic-quantum-dynamics",
-      "loop_alt": "The proton of hydrogen cyanide bends along one line without a magnetic field and turns with a field; one peak in the spectrum becomes two",
-      "loop_note": "The proton's motion is enlarged 80,000 times in both panels."
+      "loop_alt": "The proton of hydrogen cyanide bends along one line without a magnetic field and turns with a field; one peak in the spectrum becomes two (motion enlarged 80,000 times)"
     },
     {
       "id": "gpu-relativistic-dft",
@@ -208,8 +206,7 @@
       "image_source": "https://doi.org/10.1021/acs.jctc.4c00843",
       "image_type": "Author-supplied TOC image",
       "loop": "/portfolio/loops/gpu-relativistic-dft",
-      "loop_alt": "A gold cluster grows from 20 to 40 atoms while the time per step rises steeply on 40 CPU cores and slowly on one GPU",
-      "loop_note": "XC: exchange–correlation, the part of each step that runs on the GPU."
+      "loop_alt": "A gold cluster grows from 20 to 40 atoms while the time per step rises steeply on 40 CPU cores and slowly on one GPU"
     },
     {
       "id": "multicomponent-cholesky",
@@ -238,7 +235,7 @@
       "image_source": "https://doi.org/10.1021/acs.jctc.3c00686",
       "image_type": "Author-supplied TOC image",
       "loop": "/portfolio/loops/multicomponent-cholesky",
-      "loop_alt": "Lines between all pairs of particles in a cluster of 27 water molecules are screened until only the important pairs remain, as the memory falls from 154,700 to 858 gigabytes"
+      "loop_alt": "Lines for all interactions in a cluster of 27 water molecules are screened until only the key interactions remain, as the memory falls from 154,700 to 858 gigabytes"
     },
     {
       "id": "simultaneous-neo-optimization",

@@ -207,7 +207,7 @@ the collection follows that order. Add `authorship_note` only when supported by 
 This collection currently contains published papers only; keep submitted/in-preparation
 manuscripts separate until we design an explicit section for them.
 
-The homepage shows three papers under the Research banner, pinned by hand by Aodong, not by date.
+The homepage shows three papers under the Research banner as "Selected work", pinned by hand by Aodong, not by date.
 To pin a paper, use `featured: true` and `featured_order` in that object.
 `homepage.research_limit` sets the number of slots. Featured papers are ranked by order,
 then year descending, then ID. If none are featured, the latest published papers fill
@@ -233,13 +233,15 @@ grayscale redrawings or AI substitutes.
 
 ### Paper loops
 
+Loops carry no visible caption (Aodong, Dec 2026). Say anything a reader should know, such as enlarged motion, in `loop_alt`.
+
 A paper can also carry a short looping animation, approved by Aodong. It replaces the thumbnail in the
-Research list and appears above the TOC on the paper page; the homepage cards show it too.
+Research list and is the main figure on the paper page, with the TOC at the top of the right column above the
+publication card (below the card on phones); the homepage cards show it too.
 
 ```json
 "loop": "/portfolio/loops/stable-paper-slug",
-"loop_alt": "What the animation shows, in one sentence",
-"loop_note": "Optional caption, for anything a viewer must know (for example enlarged motion)"
+"loop_alt": "What the animation shows, in one sentence"
 ```
 
 Six files go in `themes/matery/source/portfolio/loops/`: `<slug>-light.mp4`, `-dark.mp4`, `-light-small.mp4`,
@@ -339,7 +341,7 @@ explicit action; neither a feature flag nor a request to write content authorize
   browser's blank PDF-viewer behavior. When replacing `source/files/aodongliu_cv.pdf`,
   regenerate `source/images/cv/page-*.png` using `pdftoppm -scale-to 1600 -png
   source/files/aodongliu_cv.pdf source/images/cv/page` and update the page count in
-  `themes/matery/layout/cv.ejs` if it changes. The PDF remains the authoritative document.
+  `themes/matery/layout/cv.ejs` if it changes. The PDF remains the authoritative document (two pages).
 
 ## Unfinished posts
 
