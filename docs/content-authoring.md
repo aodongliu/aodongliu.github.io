@@ -207,7 +207,8 @@ the collection follows that order. Add `authorship_note` only when supported by 
 This collection currently contains published papers only; keep submitted/in-preparation
 manuscripts separate until we design an explicit section for them.
 
-To show a paper on the homepage, use `featured: true` and `featured_order` in that object.
+The homepage shows three papers under the Research banner, pinned by hand by Aodong, not by date.
+To pin a paper, use `featured: true` and `featured_order` in that object.
 `homepage.research_limit` sets the number of slots. Featured papers are ranked by order,
 then year descending, then ID. If none are featured, the latest published papers fill
 the section. If at least one is featured, only the featured selection appears (no filler).
@@ -229,6 +230,21 @@ acquisition notes such as “author-supplied” as public captions. Paper images
 links to the full-size original; do not show separate image-source or full-size caption
 links. The publication already has a DOI link. No invented orbitals, charts, fake data,
 grayscale redrawings or AI substitutes.
+
+### Paper loops
+
+A paper can also carry a short looping animation, approved by Aodong. It replaces the thumbnail in the
+Research list and appears above the TOC on the paper page; the homepage cards show it too.
+
+```json
+"loop": "/portfolio/loops/stable-paper-slug",
+"loop_alt": "What the animation shows, in one sentence",
+"loop_note": "Optional caption, for anything a viewer must know (for example enlarged motion)"
+```
+
+Four files go in `themes/matery/source/portfolio/loops/`: `<slug>-light.mp4`, `-dark.mp4`, `-light.png`,
+`-dark.png` (13:7, H.264, no sound; made from `final/` in `~/Projects/24_quantumDemo/<project>`). `site.js`
+loads the one that matches the theme and plays it only while on screen; with reduced motion the still stays.
 
 ## Writing and visual style
 

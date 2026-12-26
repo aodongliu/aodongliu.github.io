@@ -10,7 +10,7 @@
       "venue": "APL Computational Physics",
       "citation": "2, 046102",
       "doi": "10.1063/5.0356458",
-      "headline": "An open-source toolkit for building new quantum chemistry methods",
+      "headline": "Chronus Quantum 1.0 release",
       "summary": "ChronusQ is open-source software for simulating molecules where heavy elements, magnetic fields, moving electrons or quantum protons matter. This paper describes version 1.0 and how its shared building blocks let new methods be developed and combined quickly.",
       "abstract": "We present Chronus Quantum (ChronusQ) 1.0, an open-source software platform for modern electronic structure theory with particular emphasis on the molecular Dirac–Coulomb–Breit Hamiltonian, relativistic many-body methods, multicomponent quantum chemistry, and time-dependent phenomena. Rather than serving as another general-purpose quantum chemistry package, ChronusQ is designed to develop and disseminate new theoretical methodologies through reusable, interoperable, and extensible software frameworks. At the heart of the software is a unified relativistic infrastructure spanning the molecular Dirac–Coulomb–Breit Hamiltonian, exact two-component methods, atomic-orbital integral engines, Cholesky decomposition, finite-magnetic-field gauge-including atomic orbitals, and distributed tensor computations. Building upon these shared components, ChronusQ provides relativistic self-consistent-field and density functional theory, multiconfigurational methods based on the small-tensor-product distributed active space framework, relativistic coupled-cluster theory, nuclear–electronic orbital methods, and real-time quantum dynamics. This article presents the scientific capabilities, software architecture, and development philosophy of ChronusQ, illustrating how interoperable software infrastructures can accelerate the development of modern electronic structure methods while providing a flexible and sustainable platform for future advances in molecular quantum science.",
       "topic": "Scientific software",
@@ -21,14 +21,17 @@
         "Nuclear Quantum Effects",
         "Quantum Dynamics"
       ],
-      "featured": false,
+      "featured": true,
       "url": "https://doi.org/10.1063/5.0356458",
       "status": "Published",
-      "featured_order": 100,
+      "featured_order": 1,
       "image": "/portfolio/papers/chronus-quantum.png",
       "image_alt": "ChronusQ 1.0 at the center of its relativistic, coupled-cluster, multiconfigurational, magnetic-field, nuclear–electronic and real-time dynamics frameworks, above its computing infrastructure and applications.",
       "image_source": "https://doi.org/10.1063/5.0356458",
-      "image_type": "Author-supplied TOC image"
+      "image_type": "Author-supplied TOC image",
+      "loop": "/portfolio/loops/chronus-quantum",
+      "loop_alt": "A central sphere labeled ChronusQ circled by four small scenes: relativity, magnetic fields, real-time dynamics and multiple quantum particles",
+      "loop_note": "Illustration. The last scene is hydrogen cyanide with a bound positron."
     },
     {
       "id": "two-spinor-ehrenfest",
@@ -54,7 +57,9 @@
       "image": "/portfolio/papers/two-spinor-ehrenfest.png",
       "image_alt": "Potential-energy curves and a molecular trajectory alongside a magnet, illustrating magnetic Ehrenfest dynamics.",
       "image_source": "https://doi.org/10.1039/D6CP02263D",
-      "image_type": "Author-supplied TOC image"
+      "image_type": "Author-supplied TOC image",
+      "loop": "/portfolio/loops/two-spinor-ehrenfest",
+      "loop_alt": "A hydrogen molecule breaks apart without and with a magnetic field; the two electron spins stay fixed without the field and precess with it"
     },
     {
       "id": "strong-field-ionization",
@@ -81,7 +86,9 @@
       "image": "/portfolio/papers/strong-field-ionization.jpeg",
       "image_alt": "Time-dependent electric fields and electronic populations for spin–orbit-resolved ionization.",
       "image_source": "https://doi.org/10.1063/5.0320154",
-      "image_type": "Author-supplied TOC image"
+      "image_type": "Author-supplied TOC image",
+      "loop": "/portfolio/loops/strong-field-ionization",
+      "loop_alt": "Two krypton levels drawn as tanks lose electrons in a strong electric field and then trade electrons through spin-orbit coupling, beside a plot of the electrons left in each level"
     },
     {
       "id": "neo-at-scale",
@@ -103,14 +110,16 @@
         "Matrix Factorization",
         "Nuclear Quantum Effects"
       ],
-      "featured": true,
+      "featured": false,
       "url": "https://doi.org/10.1063/5.0318199",
       "status": "Published",
-      "featured_order": 1,
+      "featured_order": 100,
       "image": "/portfolio/papers/neo-at-scale.jpg",
       "image_alt": "Distributed Cholesky tensors across MPI ranks and a water cluster containing 500 quantum protons.",
       "image_source": "https://doi.org/10.1063/5.0318199",
-      "image_type": "Author-supplied TOC image"
+      "image_type": "Author-supplied TOC image",
+      "loop": "/portfolio/loops/neo-at-scale",
+      "loop_alt": "Three kinds of Cholesky vectors are spread over 48 processes, which build one Fock matrix together; the time falls from 211.8 to 5.4 seconds"
     },
     {
       "id": "neo-vibrational-spectroscopy",
@@ -136,7 +145,9 @@
       "image": "/portfolio/papers/neo-vibrational-spectroscopy.jpeg",
       "image_alt": "Experimental, classical and nuclear–electronic orbital vibrational spectra alongside molecular structures.",
       "image_source": "https://doi.org/10.1063/5.0317500",
-      "image_type": "Author-supplied TOC image"
+      "image_type": "Author-supplied TOC image",
+      "loop": "/portfolio/loops/neo-vibrational-spectroscopy",
+      "loop_alt": "A formic acid molecule with two quantum protons vibrates; its dipole over time becomes an infrared spectrum that is compared with experiment"
     },
     {
       "id": "magnetic-quantum-dynamics",
@@ -146,7 +157,7 @@
       "venue": "Journal of Chemical Theory and Computation",
       "citation": "21 (9), 4357–4364",
       "doi": "10.1021/acs.jctc.5c00273",
-      "headline": "How a magnetic field changes the way molecules vibrate",
+      "headline": "Simulating proton motion in a magnetic field",
       "summary": "A magnetic field can couple motions in a molecule that would otherwise behave differently. This quantum simulation method examines how field direction and molecular symmetry shape proton motion in two small molecules.",
       "abstract": "Harnessing a static magnetic field to drive molecular vibrations presents a promising avenue for controlling chemical processes. However, the coupling of nuclear dynamics with an external magnetic field has largely been explored only through classical approximations. In this work, we introduce a time-dependent quantum dynamics formalism based on London nuclear–electronic orbitals, enabling the simulation of magnetic field-driven quantum dynamics. Through simulations of HCN and H₂CO molecules, we provide a detailed analysis of how the relative orientation of the magnetic field and vibrational symmetry influence the resulting quantum dynamics. Our findings reveal field-induced mode couplings and symmetry-dependent effects, offering new insights into the role of magnetic fields in vibrational control.",
       "topic": "Quantum dynamics",
@@ -164,7 +175,10 @@
       "image": "/portfolio/papers/magnetic-quantum-dynamics.png",
       "image_alt": "Vibrational spectra across magnetic field strengths, with molecular motions and field directions.",
       "image_source": "https://doi.org/10.1021/acs.jctc.5c00273",
-      "image_type": "Author-supplied TOC image"
+      "image_type": "Author-supplied TOC image",
+      "loop": "/portfolio/loops/magnetic-quantum-dynamics",
+      "loop_alt": "The proton of hydrogen cyanide bends along one line without a magnetic field and turns with a field; one peak in the spectrum becomes two",
+      "loop_note": "The proton's motion is enlarged 80,000 times in both panels."
     },
     {
       "id": "gpu-relativistic-dft",
@@ -185,14 +199,17 @@
         "Relativistic Effects",
         "DFT"
       ],
-      "featured": true,
+      "featured": false,
       "url": "https://doi.org/10.1021/acs.jctc.4c00843",
       "status": "Published",
-      "featured_order": 3,
+      "featured_order": 100,
       "image": "/portfolio/papers/gpu-relativistic-dft.png",
       "image_alt": "A gold cluster with a chart comparing CPU and GPU calculation times as cluster size grows.",
       "image_source": "https://doi.org/10.1021/acs.jctc.4c00843",
-      "image_type": "Author-supplied TOC image"
+      "image_type": "Author-supplied TOC image",
+      "loop": "/portfolio/loops/gpu-relativistic-dft",
+      "loop_alt": "A gold cluster grows from 20 to 40 atoms while the time per step rises steeply on 40 CPU cores and slowly on one GPU",
+      "loop_note": "XC: exchange–correlation, the part of each step that runs on the GPU."
     },
     {
       "id": "multicomponent-cholesky",
@@ -202,7 +219,7 @@
       "venue": "Journal of Chemical Theory and Computation",
       "citation": "19 (18), 6255–6262",
       "doi": "10.1021/acs.jctc.3c00686",
-      "headline": "Shrinking the memory that quantum chemistry needs",
+      "headline": "Reducing memory scaling with multicomponent Cholesky decomposition",
       "summary": "Quantum calculations can spend enormous amounts of memory storing interactions between particles. This work adapts matrix factorization to electron–proton calculations and checks its accuracy and computational cost on water clusters.",
       "abstract": "The Cholesky decomposition technique is commonly used to reduce the memory requirement for storing two-particle repulsion integrals in quantum chemistry calculations that use atomic orbital bases. However, when quantum methods use multicomponent bases, such as nuclear–electronic orbitals, additional challenges are introduced due to asymmetric two-particle integrals. This work proposes several multicomponent Cholesky decomposition methods for calculations using nuclear–electronic orbital density functional theory. To analyze the errors in different Cholesky decomposition components, benchmark calculations using water clusters are carried out. The largest benchmark calculation is a water cluster (H₂O)₂₇ where all 54 protons are treated quantum mechanically. This study provides energetic and timing analyses to demonstrate the accuracy and performance of the proposed multicomponent Cholesky decomposition method.",
       "topic": "Numerical algorithms",
@@ -212,14 +229,16 @@
         "Matrix Factorization",
         "Nuclear Quantum Effects"
       ],
-      "featured": false,
+      "featured": true,
       "url": "https://doi.org/10.1021/acs.jctc.3c00686",
       "status": "Published",
-      "featured_order": 100,
+      "featured_order": 3,
       "image": "/portfolio/papers/multicomponent-cholesky.png",
       "image_alt": "Electronic and nuclear resolution-of-identity expressions surrounding a water cluster.",
       "image_source": "https://doi.org/10.1021/acs.jctc.3c00686",
-      "image_type": "Author-supplied TOC image"
+      "image_type": "Author-supplied TOC image",
+      "loop": "/portfolio/loops/multicomponent-cholesky",
+      "loop_alt": "Lines between all pairs of particles in a cluster of 27 water molecules are screened until only the important pairs remain, as the memory falls from 154,700 to 858 gigabytes"
     },
     {
       "id": "simultaneous-neo-optimization",
@@ -244,7 +263,9 @@
       "image_alt": "Computational cost of simultaneous and stepwise orbital optimization for four water clusters.",
       "image_source": "https://doi.org/10.1021/acs.jpca.2c05172",
       "image_type": "Author-supplied TOC image",
-      "featured_order": 100
+      "featured_order": 100,
+      "loop": "/portfolio/loops/simultaneous-neo-optimization",
+      "loop_alt": "Electron and proton clouds of a protonated water cluster settle in 660 stepwise iterations or 174 simultaneous iterations"
     }
   ],
   "inventory_source": "aodong_liu_academic_cv_2026.pdf",

@@ -1,0 +1,2 @@
+<%# Looping animation of one paper (field `loop` in research.json). Stills show until site.js starts the video that matches the theme; it plays only while on screen. %>
+<span class="paper-loop" data-loop="<%= paper.loop %>"><% ['light', 'dark'].forEach(t => { %><img class="loop-<%= t %>" src="<%= opt_img(`${paper.loop}-${t}.png`, width) %>" alt="<%= t === 'light' && !decorative ? paper.loop_alt : '' %>" width="1300" height="700" loading="lazy"><% }); %><video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture></video></span>

@@ -89,6 +89,11 @@ for (const paper of papers) {
   check(Array.isArray(paper.keywords) && paper.keywords.length > 0, `${name}: keywords list required (see source/_data/keywords.yml)`);
   for (const word of paper.keywords || []) check(word in vocabulary, `${name}: keyword "${word}" is not in source/_data/keywords.yml`);
   featureFields(paper, name); image(paper.image, paper.image_alt, name);
+  if (paper.loop) {
+    check(/^\/portfolio\/loops\/[\w-]+$/.test(paper.loop), `${name}: loop must be /portfolio/loops/<name> without extension`);
+    check(typeof paper.loop_alt === 'string' && paper.loop_alt.trim(), `${name}: loop needs loop_alt`);
+    for (const end of ['light.mp4', 'dark.mp4', 'light.png', 'dark.png']) check(fs.existsSync(path.join(root, 'themes/matery/source', `${paper.loop}-${end}`)), `${name}: missing ${paper.loop}-${end}`);
+  }
   if (paper.image) {
     check(typeof paper.image_source === 'string' && paper.image_source.startsWith('https://'), `${name}: image source URL required`);
     check(typeof paper.image_type === 'string' && paper.image_type.trim(), `${name}: identify image type`);

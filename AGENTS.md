@@ -13,6 +13,8 @@ Read [AGENT_NOTES.md](AGENT_NOTES.md) for Stranger Stats analysis and voice deta
   requested; preserve existing selections.
 - Use original author-supplied TOC/graphical abstracts or verified publication imagery
   with provenance. Preserve colors. Never generate or invent substitute paper images.
+  Looping paper animations (`loop` in `research.json`) are allowed only when Aodong approved each one; they sit
+  beside the TOC, never replace it on the paper page. Source: `~/Projects/24_quantumDemo`, one project per paper.
   All nine author-supplied TOCs are installed; see docs/research-image-sources.md.
 - The site uses the Lagoon palette (Oct 2026): near-white with soft teal/blue glows, a deep
   teal-black dark mode, and a teal-to-indigo gradient on the hero line and page titles. Its
@@ -43,7 +45,7 @@ Read [AGENT_NOTES.md](AGENT_NOTES.md) for Stranger Stats analysis and voice deta
   section labels. Preserve public contact links. Training is hidden from the nav until
   Aodong says the page is ready; the page itself stays. See the handbook.
 
-- The homepage focuses on Research (banner + cards). Stranger Stats, AlleyLoop and future apps
+- The homepage focuses on Research (banner + 3 papers pinned by hand with `featured`/`featured_order`, not by date). Stranger Stats, AlleyLoop and future apps
   appear only as compact "Side projects" banners (`projects` in `portfolio.yml`), no cards.
   Stranger Stats featured posts (#1, #3, #7) are the series page's Pinned panel; the newest
   post gets a "New!" sticker automatically. #15 Inch for inch is an

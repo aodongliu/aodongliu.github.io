@@ -110,3 +110,24 @@
   const scroller = document.querySelector('.calendar-scroll');
   scroller.scrollLeft = scroller.scrollWidth;
 })();
+
+// Paper loops: load the video that matches the theme, play it only while it is on screen.
+(() => {
+  const loops = [...document.querySelectorAll('.paper-loop')];
+  if (!loops.length || !('IntersectionObserver' in window)) return;
+  const root = document.documentElement;
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const visible = new Set();
+  const update = box => {
+    const video = box.querySelector('video');
+    if (!visible.has(box) || still.matches) { video.pause(); if (still.matches) box.classList.remove('is-playing'); return; }
+    const src = `${box.dataset.loop}-${root.dataset.theme === 'dark' ? 'dark' : 'light'}.mp4`;
+    if (video.getAttribute('src') !== src) { box.classList.remove('is-playing'); video.muted = true; video.src = src; }
+    video.play().catch(() => {});   // for example iPhone low power mode: the still image stays
+  };
+  loops.forEach(box => { const video = box.querySelector('video'); video.addEventListener('playing', () => box.classList.add('is-playing')); });
+  const observer = new IntersectionObserver(entries => entries.forEach(entry => { visible[entry.isIntersecting ? 'add' : 'delete'](entry.target); update(entry.target); }), { rootMargin: '80px' });
+  loops.forEach(box => observer.observe(box));
+  new MutationObserver(() => loops.forEach(update)).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  still.addEventListener('change', () => loops.forEach(update));
+})();
