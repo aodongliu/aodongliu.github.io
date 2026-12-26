@@ -111,23 +111,55 @@
   scroller.scrollLeft = scroller.scrollWidth;
 })();
 
-// Paper loops: load the video that matches the theme, play it only while it is on screen.
+// Paper loops: load the video that matches the theme and screen, play it only while it is on screen.
+// iPhone refuses video in Low Power Mode: then the same file is shown as an image (Safari can do that),
+// and the next tap tries the video again. If neither works the still stays.
 (() => {
   const loops = [...document.querySelectorAll('.paper-loop')];
   if (!loops.length || !('IntersectionObserver' in window)) return;
   const root = document.documentElement;
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const visible = new Set();
-  const update = box => {
-    const video = box.querySelector('video');
-    if (!visible.has(box) || still.matches) { video.pause(); if (still.matches) box.classList.remove('is-playing'); return; }
-    const src = `${box.dataset.loop}-${root.dataset.theme === 'dark' ? 'dark' : 'light'}.mp4`;
-    if (video.getAttribute('src') !== src) { box.classList.remove('is-playing'); video.muted = true; video.src = src; }
-    video.play().catch(() => {});   // for example iPhone low power mode: the still image stays
+  let loaded = [];                 // most recent last; phones can hold only a few open videos
+  const file = box => `${box.dataset.loop}-${root.dataset.theme === 'dark' ? 'dark' : 'light'}${box.clientWidth <= 480 ? '-small' : ''}.mp4`;
+  const dropImage = box => { const image = box.querySelector('.loop-img'); if (image) image.remove(); };
+  const unload = box => { const video = box.querySelector('video'); box.classList.remove('is-playing'); video.removeAttribute('src'); video.load(); };
+  const showImage = box => {
+    const src = file(box), old = box.querySelector('.loop-img');
+    if (old && old.getAttribute('src') === src) return;
+    dropImage(box);
+    const image = new Image();
+    image.className = 'loop-img'; image.alt = '';
+    image.onerror = () => image.remove();
+    image.src = src;
+    box.append(image);
   };
-  loops.forEach(box => { const video = box.querySelector('video'); video.addEventListener('playing', () => box.classList.add('is-playing')); });
+  const update = (box, tries = 0) => {
+    const video = box.querySelector('video');
+    clearTimeout(box.retry);
+    if (!visible.has(box) || still.matches || document.hidden) {
+      video.pause(); dropImage(box);
+      if (still.matches) box.classList.remove('is-playing');
+      return;
+    }
+    const src = file(box);
+    if (video.getAttribute('src') !== src) { box.classList.remove('is-playing'); video.muted = true; video.src = src; }
+    loaded = loaded.filter(other => other !== box).concat(box);
+    loaded.filter(other => !visible.has(other)).slice(0, Math.max(0, loaded.length - 4)).forEach(other => { unload(other); loaded = loaded.filter(item => item !== other); });
+    const started = video.play();
+    if (started) started.catch(error => {
+      if (!visible.has(box) || video.getAttribute('src') !== src) return;
+      if (error.name === 'NotAllowedError') showImage(box);
+      else if (tries < 5) box.retry = setTimeout(() => update(box, tries + 1), 300 * 2 ** tries);
+    });
+  };
+  const updateAll = () => loops.forEach(box => update(box));
+  loops.forEach(box => box.querySelector('video').addEventListener('playing', () => { box.classList.add('is-playing'); dropImage(box); }));
   const observer = new IntersectionObserver(entries => entries.forEach(entry => { visible[entry.isIntersecting ? 'add' : 'delete'](entry.target); update(entry.target); }), { rootMargin: '80px' });
   loops.forEach(box => observer.observe(box));
-  new MutationObserver(() => loops.forEach(update)).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
-  still.addEventListener('change', () => loops.forEach(update));
+  new MutationObserver(updateAll).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  still.addEventListener('change', updateAll);
+  document.addEventListener('visibilitychange', updateAll);
+  window.addEventListener('pageshow', event => { if (event.persisted) updateAll(); });
+  document.addEventListener('click', () => visible.forEach(box => { if (box.querySelector('video').paused) update(box); }));
 })();
