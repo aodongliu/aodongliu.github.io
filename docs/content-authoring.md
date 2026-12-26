@@ -242,7 +242,8 @@ Research list and appears above the TOC on the paper page; the homepage cards sh
 "loop_note": "Optional caption, for anything a viewer must know (for example enlarged motion)"
 ```
 
-Four files go in `themes/matery/source/portfolio/loops/`: `<slug>-light.mp4`, `-dark.mp4`, `-light.png`,
+Six files go in `themes/matery/source/portfolio/loops/`: `<slug>-light.mp4`, `-dark.mp4`, `-light-small.mp4`,
+`-dark-small.mp4` (910x490, used when the loop is at most 480 px wide), `-light.png`,
 `-dark.png` (13:7, H.264, no sound; made from `final/` in `~/Projects/24_quantumDemo/<project>`). `site.js`
 loads the one that matches the theme and plays it only while on screen; with reduced motion the still stays.
 

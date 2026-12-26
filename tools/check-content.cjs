@@ -92,7 +92,7 @@ for (const paper of papers) {
   if (paper.loop) {
     check(/^\/portfolio\/loops\/[\w-]+$/.test(paper.loop), `${name}: loop must be /portfolio/loops/<name> without extension`);
     check(typeof paper.loop_alt === 'string' && paper.loop_alt.trim(), `${name}: loop needs loop_alt`);
-    for (const end of ['light.mp4', 'dark.mp4', 'light.png', 'dark.png']) check(fs.existsSync(path.join(root, 'themes/matery/source', `${paper.loop}-${end}`)), `${name}: missing ${paper.loop}-${end}`);
+    for (const end of ['light.mp4', 'dark.mp4', 'light-small.mp4', 'dark-small.mp4', 'light.png', 'dark.png']) check(fs.existsSync(path.join(root, 'themes/matery/source', `${paper.loop}-${end}`)), `${name}: missing ${paper.loop}-${end}`);
   }
   if (paper.image) {
     check(typeof paper.image_source === 'string' && paper.image_source.startsWith('https://'), `${name}: image source URL required`);
