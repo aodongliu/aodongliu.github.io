@@ -9,7 +9,7 @@
 import { bootstrap } from './lib/app.js';
 import { LOOKS, sceneConfig, buildFor, stageOptionsFor, appOptionsFor, heroCamFor } from './lib/water_scene.js';
 
-const DATA = new URL('./data/v2_pv5z_loop', import.meta.url).pathname;
+const DATA = new URL('./data/v2_pv5z_packed', import.meta.url).pathname;
 const CLUSTER = new URL('./data/water250.bin', import.meta.url).href;
 const lookFor = (root, t) => (t === 'dark' ? root.dataset.darkLook || 'dark' : root.dataset.lightLook || 'light');
 const ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };

@@ -127,7 +127,7 @@ deploy:
   type: git
   repo: https://github.com/aodongliu/aodongliu.github.io.git
   branch: master
-  message: "fix paper animations on mobile"
+  message: "speed up homepage water animation"
 
 # Homepage quantum water hero (themes/matery/layout/_partial/quantum-water.ejs, assets in themes/matery/source/quantum-water/)
 quantum_water:
