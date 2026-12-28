@@ -30,6 +30,8 @@ const hexo = new Hexo(base, { config: '_config.yml,_config.preview.yml', output:
     // Hexo's server ignores Range requests, and Safari (iPhone) then refuses to play video.
     const loops = require('serve-static')(path.join(base, 'themes/matery/source/portfolio/loops'), { cacheControl: false });
     hexo.extend.filter.register('server_middleware', app => app.use('/portfolio/loops', loops), 1);
+    const videos = require('serve-static')(path.join(base, 'source/videos'), { cacheControl: false });
+    hexo.extend.filter.register('server_middleware', app => app.use('/videos', videos), 1);
     await hexo.call('server', { port: drafts ? 4101 : 4100, ip: '127.0.0.1' });
   }
 })().catch(async error => { console.error(error); await hexo.exit(error); process.exitCode = 1; });

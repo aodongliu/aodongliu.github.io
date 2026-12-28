@@ -42,8 +42,7 @@ Read [AGENT_NOTES.md](AGENT_NOTES.md) for Stranger Stats analysis and voice deta
   collaboration; keep file ownership separate and integrate/review changes before delivery.
 
 - Use direct section names and compact layouts. No promotional taglines or decorative
-  section labels. Preserve public contact links. Training is hidden from the nav until
-  Aodong says the page is ready; the page itself stays. See the handbook.
+  section labels. Preserve public contact links. Training is in the main nav (since Dec 2026). See the handbook.
 
 - The homepage focuses on Research (banner + 3 papers pinned by hand with `featured`/`featured_order`, not by date). Stranger Stats, AlleyLoop and future apps
   appear only as compact "Side projects" banners (`projects` in `portfolio.yml`), no cards.

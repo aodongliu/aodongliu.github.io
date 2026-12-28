@@ -321,8 +321,7 @@ explicit action; neither a feature flag nor a request to write content authorize
 
 ## Training, contact links, and current presentation rules
 
-- Use simple section names: Research, Stranger Stats, About, CV. Training is hidden from the
-  navigation until the page is ready (commented out in `layout.ejs`); `/training/` still exists.
+- Use simple section names: Research, Stranger Stats, Training, About, CV.
   Do not add promotional taglines, numbered section eyebrows, or decorative slogans.
 - Research and Stranger Stats each use a full-width banner followed immediately by
   their own highlight cards. Do not add a separate Recent posts row or heading. The
@@ -342,6 +341,26 @@ explicit action; neither a feature flag nor a request to write content authorize
   regenerate `source/images/cv/page-*.png` using `pdftoppm -scale-to 1600 -png
   source/files/aodongliu_cv.pdf source/images/cv/page` and update the page count in
   `themes/matery/layout/cv.ejs` if it changes. The PDF remains the authoritative document (two pages).
+
+### Meet reports and videos
+
+Self-hosted post videos live in `source/videos/<post-slug>/` (720 px wide H.264 with AAC sound,
+converted from HDR, metadata removed, under about 8 MB each); poster images go in
+`source/images/<post-slug>/`. Meet reports use the `meet-*` styles in `article.css`. The
+result strip and progress video are in `source/_html_blocks/first-meet/` (their `ss-block` root class keeps
+the theme from adding a light panel). Each attempt is written in the post's Markdown with its text inside:
+`{% attempt first-meet squat 1 160 RRW %} text {% endattempt %}` (media folder, lift, attempt, kg, judges'
+lights as W/R; two whites make a good lift). See `scripts/meet-attempt.js`.
+Videos use `preload="none"` and start muted. Keep the original recordings out of this repo. Files in
+`source/videos/` and `source/images/` are published by the next deployment even while the post is a draft.
+
+To check drafts on a phone through Tailscale (tailnet only, never `tailscale funnel`):
+
+```bash
+node tools/preview.cjs server --drafts
+tailscale serve --bg --https=8443 http://127.0.0.1:4101
+tailscale serve --https=8443 off   # when finished
+```
 
 ## Unfinished posts
 
@@ -416,8 +435,7 @@ To replace a post cover manually:
 To change the logo, replace `source/images/al_logo.png` deliberately and verify the
 header/favicon in both modes. Edit profile links in `source/_data/portfolio.yml`, preserving
 Email, LinkedIn, Google Scholar, GitHub and Instagram unless asked to remove
-one. The Training category and page are permanent parts of the site; its navigation link returns
-when the page is ready.
+one. The Training category and page are permanent parts of the site and the main navigation.
 
 ## Production build, commit and deployment
 

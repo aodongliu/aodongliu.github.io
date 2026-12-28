@@ -156,3 +156,30 @@
   .article-body .ss-card-head .ss-avatar { width: 72px; height: 52px; }
   .article-body .ss-card-head .ss-logo { width: 52px; height: 52px; }
 }
+
+/* Meet reports (source/_html_blocks/first-meet): result strip, progress video, one row per attempt (attempt tag). */
+.article-body .post-cover img { max-height: 760px; width: auto; }
+.article-body .meet-stats { display: grid; grid-template-columns: repeat(6, auto); gap: 16px 20px; margin: 2em 0; padding: 18px 20px; background: var(--panel); border: var(--card-border); border-radius: 12px; box-shadow: var(--shadow); font-variant-numeric: tabular-nums; }
+.article-body .meet-stats dt { font: .72rem/1.4 var(--mono); color: var(--muted); }
+.article-body .meet-stats dd { margin: 2px 0 0; font-size: 1.2rem; font-weight: 650; line-height: 1.3; letter-spacing: -.02em; white-space: nowrap; }
+.article-body .meet-stats .meet-note { font-size: .8rem; font-weight: 400; color: var(--muted); letter-spacing: 0; }
+.article-body :is(.meet-lift, .meet-transformation) video { display: block; width: 100%; height: auto; background: #0c1114; border-radius: 12px; object-fit: cover; }
+.article-body .meet-lift video { aspect-ratio: 4 / 5; }
+.article-body .meet-transformation { max-width: 400px; margin: 1.8em auto; }
+.article-body .meet-transformation video { aspect-ratio: 9 / 16; }
+.article-body .meet-transformation figcaption { margin-top: 10px; font-size: .86rem; color: var(--muted); text-align: center; }
+.article-body .meet-lift { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 26px; align-items: start; margin: 1.4em 0 2.4em; }
+.article-body .meet-text { font-size: 1rem; line-height: 1.7; }
+.article-body .meet-text p { margin: 0 0 .9em; }
+.article-body .meet-text ol { margin: 0; padding-left: 1.4em; }
+.article-body .meet-result { margin-bottom: .9em; font-size: 1.15rem; line-height: 1.45; font-variant-numeric: tabular-nums; }
+.article-body .meet-try { display: block; font-size: 1rem; font-weight: 700; }
+.article-body .meet-lb { color: var(--muted); font-size: .86rem; }
+.article-body .meet-call { display: flex; align-items: center; gap: 10px; margin-top: 6px; font-size: .9rem; font-weight: 600; }
+.article-body .meet-lights { display: inline-flex; gap: 6px; padding: 6px 9px; border-radius: 999px; background: #10181b; border: 1px solid #33454a; }
+.article-body .meet-lights i { width: 14px; height: 14px; border-radius: 50%; background: #fff; }
+.article-body .meet-lights .is-red { background: #e5342b; }
+@media (max-width: 720px) {
+ .article-body .meet-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 16px; }
+ .article-body .meet-lift { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+}
