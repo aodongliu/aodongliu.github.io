@@ -163,3 +163,9 @@
   window.addEventListener('pageshow', event => { if (event.persisted) updateAll(); });
   document.addEventListener('click', () => visible.forEach(box => { if (box.querySelector('video').paused) update(box); }));
 })();
+
+// Meet videos: starting one pauses the others, so only one plays (and makes sound) at a time.
+(() => {
+  const videos = [...document.querySelectorAll('.meet-lift video, .meet-transformation video')];
+  videos.forEach(video => video.addEventListener('play', () => videos.forEach(other => { if (other !== video) other.pause(); })));
+})();
